@@ -1,0 +1,9 @@
+[2026-03-13T09:15:02Z] INFO  [main] Loading configuration...
+[2026-03-13T09:15:03Z] INFO  [main] Checking database connection...
+[2026-03-13T09:15:05Z] WARN  [db-pool-1] Slow query detected: 1.5s
+[2026-03-13T09:15:10Z] ERROR [db-pool-2] java.sql.SQLException: Cannot allocate space for object 'logs' in database 'prod_db' because the 'PRIMARY' filegroup is full. Create disk space by deleting unneeded files, dropping objects in the filegroup, adding additional files to the filegroup, or setting autogrowth on for existing files in the filegroup.
+[2026-03-13T09:15:10Z] ERROR [http-nio-8080-exec-4] Failed to process incoming request: nested exception is org.hibernate.exception.SQLGrammarException: could not execute statement
+[2026-03-13T09:15:12Z] ERROR [main] Disk free space below 1%: /var/lib/mysql (80MB available)
+[2026-03-13T09:15:15Z] FATAL [main] Service shutting down due to unrecoverable storage error: No space left on device
+[2026-03-13T09:15:20Z] INFO  [watchdog] Process 4519 exited with status 1
+[2026-03-13T09:15:25Z] ERROR [watchdog] CrashLoopBackOff detected. Restarting in 30s.

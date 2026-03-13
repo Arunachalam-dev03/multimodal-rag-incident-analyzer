@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal RAG Incident Analyzer - Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.85);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-primary);
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+            margin-top: 1rem;
+        }
+
+        h2 { 
+            font-size: 1.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            padding-bottom: 0.5rem; 
+            color: #7dd3fc;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+        }
+
+        p { margin-bottom: 1.2rem; color: var(--text-secondary); font-size: 1.05rem; }
+
+        .lead {
+            font-size: 1.2rem;
+            color: #e2e8f0;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        code {
+            background-color: rgba(255,255,255,0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #7dd3fc;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: rgba(0,0,0,0.5);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.8rem; }
+
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag-blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+        .tag-purple { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+        .tag-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .tag-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th { color: var(--text-primary); font-weight: 600; background-color: rgba(0,0,0,0.2); }
+        td { color: var(--text-secondary); }
+
+        .workflow-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .workflow-step {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .workflow-content h4 {
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .workflow-content p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Multimodal RAG Incident Analyzer</h1>
+    <p class="lead">An AI-powered DevOps and Site Reliability Engineering (SRE) assistant that diagnoses production incidents in seconds by analyzing system logs, Kubernetes events, and dashboard screenshots using a Retrieval-Augmented Generation (RAG) pipeline.</p>
+
+    <div class="card">
+        <h2>What is this project?</h2>
+        <p>During a production outage, engineers usually have to manually gather information from multiple disjointed sources: tailing server logs in a terminal, checking pod events in Kubernetes, glancing at Grafana dashboards, and desperately searching wikis or internal runbooks for a solution.</p>
+        <p><strong>This project automates that forensic process.</strong> It acts as an intelligent incident response agent that can "see" your dashboards and "read" your logs at the same time.</p>
+        <p>It generates a unified hypothesis for the root cause, assigns a severity score, suggests copy-pasteable Linux/Kubernetes debugging commands, and outlines step-by-step remediation actions—all grounded in your custom infrastructure documentation.</p>
+        
+        <div style="margin-top: 1.5rem;">
+            <span class="tag tag-blue">Generative AI</span>
+            <span class="tag tag-purple">Multimodal RAG</span>
+            <span class="tag tag-green">DevOps Automation</span>
+            <span class="tag tag-amber">Incident Response</span>
+        </div>
+    </div>
+
+    <h2>Real-World Use Cases</h2>
+    <div class="card">
+        <h3>1. The "2 AM PagerDuty Alert" Resolver</h3>
+        <p><strong>Scenario:</strong> An on-call engineer is woken up at 2 AM by an alert saying the Payment Service is down. They see a sea of red on the Grafana dashboard and hundreds of obscure Java crash logs.</p>
+        <p><strong>Use Case:</strong> They take a screenshot of the dashboard, copy the 50 lines of logs, and paste them into the Analyzer. In seconds, the system says: <em>"The JVM is terminating due to an OOM kill. Run `kubectl describe pod` to verify. Fix: Increase pod memory limits from 2GB to 4GB."</em></p>
+
+        <h3>2. Correlating Visual Metrics with Text Logs</h3>
+        <p><strong>Scenario:</strong> You have a log saying "Connection Timeout", but you aren't sure if it's the database or the network.</p>
+        <p><strong>Use Case:</strong> You upload a picture of a network latency spike graph alongside the application timeout logs. The system uses the <code>CLIP</code> vision model to "read" the pattern on the graph, correlates it with the logs, and determines there is an underlying networking equipment issue rather than a database lock.</p>
+
+        <h3>3. Institutional Knowledge Retention (The RAG Database)</h3>
+        <p><strong>Scenario:</strong> A senior engineer who knows how to fix the legacy Redis cluster leaves the company. When it breaks exactly like it did 2 years ago, no one knows what to do.</p>
+        <p><strong>Use Case:</strong> Because the senior engineer's runbooks were ingested into the system's <strong>Qdrant Vector Database</strong>, the AI retrieves exactly the right obscure Redis tuning commands to fix the issue automatically when the same error logs are pasted in.</p>
+    </div>
+
+    <h2>How It Works (The Pipeline)</h2>
+    <div class="card">
+        <p>The system orchestrates a complex multimodal pipeline. When an engineer submits an incident (logs + screenshot), the following happens sequentially:</p>
+
+        <div class="workflow-box">
+            <div class="workflow-step">1</div>
+            <div class="workflow-content">
+                <h4>Input Parsing & Signal Extraction</h4>
+                <p>A regex-powered log parser reads text (syslog formatting, Kubernetes event formatting, or raw dumps), extracting timestamps, severity levels, and key error signals (like "CrashLoopBackOff" or "OOMKilled").</p>
+            </div>
+        </div>
+
+        <div class="workflow-box">
+            <div class="workflow-step">2</div>
+            <div class="workflow-content">
+                <h4>Multimodal Embedding Generation</h4>
+                <p><strong>Text:</strong> Uses <code>all-MiniLM-L6-v2</code> (SentenceTransformers) to convert the error signals into 384-dimensional dense vectors natively on CPU.</p>
+                <p><strong>Images:</strong> Passes the uploaded Grafana/Prometheus screenshots into OpenAI's <code>CLIP</code> (ViT-B/32) vision model to generate visual embeddings and semantic descriptions of the graphs.</p>
+            </div>
+        </div>
+
+        <div class="workflow-box">
+            <div class="workflow-step">3</div>
+            <div class="workflow-content">
+                <h4>Vector Similarity Search (RAG)</h4>
+                <p>Queries the locally-hosted <code>Qdrant</code> vector database using Cosine Distance. It finds the top 5 most highly correlated internal runbooks, architecture diagrams, or past incident writeups that match the current error vectors.</p>
+            </div>
+        </div>
+
+        <div class="workflow-box">
+            <div class="workflow-step">4</div>
+            <div class="workflow-content">
+                <h4>AI Reasoning & Prompt Engineering</h4>
+                <p>Constructs a massive context window containing the chopped logs, the graph descriptions, and the 5 retrieved runbooks. It feeds this to OpenAI's <code>gpt-4o-mini</code> (or falls back to a robust Python heuristic engine if no API key is provided).</p>
+            </div>
+        </div>
+
+        <div class="workflow-box">
+            <div class="workflow-step">5</div>
+            <div class="workflow-content">
+                <h4>Structured Incident Report Generation</h4>
+                <p>The AI synthesizes the data and streams back a strict JSON response containing the hypothesized root cause, exact debugging commands to type into bash, and sequential remediation steps. This is rendered beautifully in the dark-glassmorphism Web UI.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <h2>Technology Stack</h2>
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology Used</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Backend API</strong></td>
+                    <td>Python 3.11, FastAPI, Uvicorn, Pydantic</td>
+                    <td>High-performance async request routing, data validation, and core application logic orchestrator.</td>
+                </tr>
+                <tr>
+                    <td><strong>Vector Database</strong></td>
+                    <td>Qdrant (running in Docker)</td>
+                    <td>Stores the high-dimensional embeddings. Performs blazing-fast similarity searches for RAG context retrieval.</td>
+                </tr>
+                <tr>
+                    <td><strong>Text Embeddings</strong></td>
+                    <td>HuggingFace <code>SentenceTransformers</code></td>
+                    <td>Runs locally to convert text logs and runbooks into mathematical vectors without sending sensitive data to the cloud.</td>
+                </tr>
+                <tr>
+                    <td><strong>Image Vision</strong></td>
+                    <td>OpenAI <code>CLIP</code> (ViT-B/32), PyTorch</td>
+                    <td>Runs locally to bridge the gap between computer vision and text. Translates dashboard graphs into semantic meaning.</td>
+                </tr>
+                <tr>
+                    <td><strong>Reasoning Engine</strong></td>
+                    <td>OpenAI GPT-4o-mini / Python Heuristics</td>
+                    <td>The "brain" that reads the retrieved context and formulates the diagnosis report.</td>
+                </tr>
+                <tr>
+                    <td><strong>Frontend Web UI</strong></td>
+                    <td>Vanilla HTML, CSS, JavaScript</td>
+                    <td>A zero-build-step, high-performance GUI featuring drag-and-drop uploads, toast notifications, and animated states.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Deployment Instructions (Linux Server)</h2>
+        <p>To run this system entirely on your own Linux infrastructure:</p>
+        
+        <h3>1. Clone & Run the Deploy Script</h3>
+        <p>The project includes an automated deployment script that installs Python, Docker, and provisions the entire environment.</p>
+        <pre><code>chmod +x deploy.sh
+./deploy.sh
+</code></pre>
+
+        <h3>2. Configure the AI (Optional)</h3>
+        <p>Edit the generated <code>.env</code> file if you want to use the advanced LLM reasoning engine.</p>
+        <pre><code>nano .env
+# Set OPENAI_API_KEY=your_key_here
+</code></pre>
+
+        <h3>3. Start the Vector Database</h3>
+        <p>Qdrant runs as an isolated container.</p>
+        <pre><code>sudo docker compose up -d qdrant</code></pre>
+
+        <h3>4. Start the Application Server</h3>
+        <pre><code>source venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 8000</code></pre>
+        <p><em>The system is now live at port 8000 on your server IP! Access it from any web browser.</em></p>
+    </div>
+
+</body>
+</html>

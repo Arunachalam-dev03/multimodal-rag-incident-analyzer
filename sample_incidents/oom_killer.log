@@ -1,0 +1,15 @@
+Mar 13 14:22:01 prod-web-01 kernel: [42531.099] java invoked oom-killer: gfp_mask=0x14200ca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0
+Mar 13 14:22:01 prod-web-01 kernel: [42531.099] Mem-Info:
+Mar 13 14:22:01 prod-web-01 kernel: [42531.099] active_anon:1048576 inactive_anon:524288 isolated_anon:0
+Mar 13 14:22:01 prod-web-01 kernel: [42531.100] Node 0 Normal free:12456kB min:15800kB low:19750kB high:23700kB
+Mar 13 14:22:01 prod-web-01 kernel: [42531.100] Node 0 Normal: 2048*4kB (UEH) 512*8kB (UH) 128*16kB (H) 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 14848kB
+Mar 13 14:22:01 prod-web-01 kernel: [42531.101] Out of memory: Killed process 15234 (java) total-vm:4096000kB, anon-rss:3145728kB, file-rss:8192kB
+Mar 13 14:22:01 prod-web-01 kernel: [42531.102] oom_reaper: reaped process 15234 (java), now anon-rss:0kB, file-rss:0kB
+Mar 13 14:22:02 prod-web-01 systemd[1]: app-payment-service.service: Main process exited, code=killed, status=9/KILL
+Mar 13 14:22:02 prod-web-01 systemd[1]: app-payment-service.service: Failed with result 'signal'.
+Mar 13 14:22:05 prod-web-01 systemd[1]: app-payment-service.service: Scheduled restart job, restart counter is at 5.
+Mar 13 14:22:05 prod-web-01 systemd[1]: Started Payment Processing Service.
+Mar 13 14:22:06 prod-web-01 payment-service[15240]: ERROR: Failed to connect to database: connection refused
+Mar 13 14:22:06 prod-web-01 payment-service[15240]: FATAL: Payment queue backlog exceeding threshold: 15000 pending transactions
+Mar 13 14:22:10 prod-web-01 nginx[890]: 502 Bad Gateway - upstream connection refused for /api/payments
+Mar 13 14:22:15 prod-web-01 prometheus[1024]: ALERT PaymentServiceDown firing - payment_service_up == 0 for 5m
